@@ -168,7 +168,7 @@
             </div>
             <div class="flex items-center space-x-3 text-xs text-slate-200">
                 <span class="bg-slate-800/80 px-3 py-1 rounded border border-slate-600/50 flex items-center gap-1.5">
-                    <i class="fa-solid fa-box-archive text-blue-400"></i> Active: <strong id="active-tools-count" class="text-white">5</strong>
+                    <i class="fa-solid fa-box-archive text-blue-400"></i> Active: <strong id="active-tools-count" class="text-white">6</strong>
                 </span>
             </div>
         </header>
@@ -192,7 +192,7 @@
                 </button>
                 <div class="relative w-full">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300 text-xs"></i>
-                    <input type="text" id="tool-search" oninput="filterTools()" placeholder="Search by tool name, keyword (e.g. Irene)..."
+                    <input type="text" id="tool-search" oninput="filterTools()" placeholder="Search by tool name, keyword (e.g. Irene, PDF)..."
                         class="w-full pl-9 pr-4 py-2.5 bg-slate-900/60 backdrop-blur-md border border-slate-500/50 rounded-xl text-xs text-white placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-xl transition">
                 </div>
             </div>
@@ -225,7 +225,7 @@
                 <div>
                     <button onclick="filterByTag('')" class="w-full text-left font-semibold text-slate-700 hover:text-blue-600 flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 transition">
                         <span><i class="fa-solid fa-border-all mr-2 text-blue-500"></i> All Active Tools</span>
-                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-mono">5</span>
+                        <span id="sidebar-total-count" class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-mono">6</span>
                     </button>
                 </div>
 
@@ -480,6 +480,40 @@
                     </div>
                 </div>
 
+                <!-- Tool Card 6 (PDF Editor) -->
+                <div class="tool-card bg-white/95 backdrop-blur-sm rounded-2xl border border-slate-200 p-6 shadow-xl transition-all duration-300 flex flex-col justify-between group" data-id="6" data-name="PDF Editor" data-keywords="6 pdf editor page cutter highlight excel grid">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center space-x-2">
+                                <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded-lg">#6</span>
+                                <div class="bg-rose-50 text-rose-600 p-3 rounded-xl group-hover:bg-rose-600 group-hover:text-white transition-colors duration-300 shadow-inner">
+                                    <i class="fa-solid fa-file-pdf text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="toggleFavorite('6')" id="fav-btn-6" class="text-slate-300 hover:text-amber-400 p-2 transition transform active:scale-90" title="Add to Favorite">
+                                    <i class="fa-solid fa-star text-lg"></i>
+                                </button>
+                                <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wide">Ready</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900 group-hover:text-rose-600 transition-colors">PDF Editor</h4>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                Local PDF Editor, Page Cutter
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400 font-mono">Web ver 1.0</span>
+                        <a href="https://blpvictorc.github.io/PDFEditor/" target="_blank" onclick="recordRecent('6', 'PDF Editor')" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition flex items-center gap-2">
+                            <span>Launch Tool</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
             </div>
         </main>
     </div>
@@ -494,7 +528,9 @@
         document.addEventListener("DOMContentLoaded", function() {
             const totalTools = document.querySelectorAll('.tool-card').length;
             const countEl = document.getElementById('active-tools-count');
+            const sidebarCountEl = document.getElementById('sidebar-total-count');
             if (countEl) countEl.textContent = totalTools;
+            if (sidebarCountEl) sidebarCountEl.textContent = totalTools;
 
             updateFavoritesUI();
             updateRecentsUI();
