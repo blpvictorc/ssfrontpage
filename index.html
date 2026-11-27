@@ -168,7 +168,7 @@
             </div>
             <div class="flex items-center space-x-3 text-xs text-slate-200">
                 <span class="bg-slate-800/80 px-3 py-1 rounded border border-slate-600/50 flex items-center gap-1.5">
-                    <i class="fa-solid fa-box-archive text-blue-400"></i> Active: <strong id="active-tools-count" class="text-white">7</strong>
+                    <i class="fa-solid fa-box-archive text-blue-400"></i> Active: <strong id="active-tools-count" class="text-white">8</strong>
                 </span>
             </div>
         </header>
@@ -225,7 +225,7 @@
                 <div>
                     <button onclick="filterByTag('')" class="w-full text-left font-semibold text-slate-700 hover:text-blue-600 flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 transition">
                         <span><i class="fa-solid fa-border-all mr-2 text-blue-500"></i> All Active Tools</span>
-                        <span id="sidebar-total-count" class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-mono">7</span>
+                        <span id="sidebar-total-count" class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-mono">8</span>
                     </button>
                 </div>
 
@@ -283,6 +283,18 @@
                         <li><button onclick="filterByTag('Container Manifest Sanitizer')" class="text-slate-600 hover:text-emerald-600 text-left w-full py-1 truncate">• Container Manifest Sanitizer</button></li>
                         <li><button onclick="filterByTag('Shipping & Shipmark Generator')" class="text-slate-600 hover:text-emerald-600 text-left w-full py-1 truncate">• Shipping &amp; Shipmark Generator</button></li>
                         <li><button onclick="filterByTag('Container Volume')" class="text-slate-600 hover:text-emerald-600 text-left w-full py-1 truncate">• Container Volume</button></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-1.5">
+                    <div class="font-bold text-cyan-700 bg-cyan-50/70 border border-cyan-100 px-3 py-1.5 rounded-lg flex items-center justify-between">
+                        <span onclick="filterByTag('jackie')" class="cursor-pointer flex-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-user text-cyan-500"></i> Jackie
+                        </span>
+                        <span class="bg-cyan-100 text-cyan-800 px-1.5 py-0.5 rounded text-[10px] font-mono">1 tool</span>
+                    </div>
+                    <ul class="pl-4 space-y-1 border-l-2 border-cyan-100 ml-2">
+                        <li><button onclick="filterByTag('LOT Customs Packing list tool')" class="text-slate-600 hover:text-cyan-600 text-left w-full py-1 truncate">• LOT Customs Packing list tool</button></li>
                     </ul>
                 </div>
             </div>
@@ -461,7 +473,7 @@
                             </div>
                         </div>
                         <div>
-                            <h4 class="text-lg font-bold text-slate-900 group-hover:text-sky-600 transition-colors">Container Volume -> Docs</h4>
+                            <h4 class="text-lg font-bold text-slate-900 group-hover:text-sky-600 transition-colors">Container Volume -&gt; Docs</h4>
                             <p class="text-xs text-slate-500 mt-1 leading-relaxed">
                                 Extract container volume to SAP Remark, Booking details &amp; Breakdown.
                             </p>
@@ -542,6 +554,43 @@
                     <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
                         <span class="text-[11px] text-slate-400 font-mono">Web ver 1.0</span>
                         <a href="https://blpvictorc.github.io/PDFOCR/" target="_blank" onclick="recordRecent('7', 'PDF OCR')" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition flex items-center gap-2">
+                            <span>Launch Tool</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tool Card 8 (LOT Customs Packing list tool) -->
+                <div class="tool-card bg-white/95 backdrop-blur-sm rounded-2xl border border-slate-200 p-6 shadow-xl transition-all duration-300 flex flex-col justify-between group" data-id="8" data-name="LOT Customs Packing list tool" data-keywords="8 lot customs packing list tool restructure packinglist jackie">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center space-x-2">
+                                <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded-lg">#8</span>
+                                <div class="bg-cyan-50 text-cyan-600 p-3 rounded-xl group-hover:bg-cyan-600 group-hover:text-white transition-colors duration-300 shadow-inner">
+                                    <i class="fa-solid fa-clipboard-list text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="toggleFavorite('8')" id="fav-btn-8" class="text-slate-300 hover:text-amber-400 p-2 transition transform active:scale-90" title="Add to Favorite">
+                                    <i class="fa-solid fa-star text-lg"></i>
+                                </button>
+                                <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wide">Ready</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900 group-hover:text-cyan-600 transition-colors">LOT Customs Packing list tool</h4>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                restructure packinglist
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="text-[10px] font-semibold bg-cyan-50 text-cyan-700 border border-cyan-200 px-2 py-0.5 rounded-md"><i class="fa-solid fa-user text-[9px] mr-1"></i>Jackie</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400 font-mono">Web ver 1.0, Core 5.4</span>
+                        <a href="https://blpvictorc.github.io/lotpackinglist/" target="_blank" onclick="recordRecent('8', 'LOT Customs Packing list tool')" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition flex items-center gap-2">
                             <span>Launch Tool</span>
                             <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </a>
