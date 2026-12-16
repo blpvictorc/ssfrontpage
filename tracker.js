@@ -22,7 +22,8 @@
     T05: { name: "Container Volume -> Docs",                owner: "Irene",         unit: "containers", minsPerUnit: 2.0 },
     T06: { name: "PDF Editor",                              owner: "General",       unit: "pages",      minsPerUnit: 0.5 },
     T07: { name: "PDF OCR",                                 owner: "General",       unit: "pages",      minsPerUnit: 2.0 },
-    T08: { name: "LOT Customs Packing list tool",           owner: "Jackie",        unit: "rows",       minsPerUnit: 0.5 }
+    T08: { name: "LOT Customs Packing list tool",           owner: "Jackie",        unit: "rows",       minsPerUnit: 0.5 },
+    T09: { name: "Warehouse Loading & Scan Check Generator", owner: "Warehouse", unit: "items", minsPerUnit: 0.5 }
   };
 
   function getAnonUserId() {
