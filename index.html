@@ -725,6 +725,7 @@
         }
 
         function recordRecent(id, name) {
+            window.SSTracker?.open('T0' + id);
             let recents = JSON.parse(localStorage.getItem('ss_recents') || '[]');
             recents = recents.filter(item => item.id !== id);
             recents.unshift({ id, name });
@@ -749,5 +750,6 @@
             });
         }
     </script>
+    <script src="https://blpvictorc.github.io/ssfrontpage/tracker.js"></script>
 </body>
 </html>
